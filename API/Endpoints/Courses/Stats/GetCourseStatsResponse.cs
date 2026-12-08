@@ -7,7 +7,7 @@ public record GetCourseStatsResponse
 {
     public required int RecordsCount { get; init; }
 
-    public required double TotalDuration { get; init; }
+    public required decimal TotalDuration { get; init; }
 
     public required List<TeacherStatsResponse> Teachers { get; init; }
 
@@ -20,6 +20,6 @@ public record GetCourseStatsResponse
 
         public required int RecordsCount { get; init; }
 
-        public required double TotalDuration { get; init; }
+        public required decimal TotalDuration { get; init; }
     }
 }

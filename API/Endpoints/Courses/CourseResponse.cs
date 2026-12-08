@@ -15,7 +15,7 @@ public record CourseResponse
 
     public required DateOnly EndDate { get; init; }
 
-    public required double DurationInHours { get; init; }
+    public required decimal DurationInHours { get; init; }
 
     public string? Certificate { get; init; }
 

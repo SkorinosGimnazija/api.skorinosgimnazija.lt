@@ -15,7 +15,7 @@ public class Course
 
     public DateOnly EndDate { get; set; }
 
-    public double DurationInHours { get; set; }
+    public decimal DurationInHours { get; set; }
 
     public string? Certificate { get; set; }
 
@@ -39,6 +39,7 @@ public class CourseConfiguration : IEntityTypeConfiguration<Course>
         builder.HasIndex(x => x.EndDate);
         builder.HasIndex(x => x.CreatorId);
 
+        builder.Property(x => x.DurationInHours).HasPrecision(10, 2);
         builder.Property(x => x.Title).HasMaxLength(TitleLength);
         builder.Property(x => x.Organizer).HasMaxLength(OrganizerLength);
         builder.Property(x => x.Certificate).HasMaxLength(CertificateLength);
