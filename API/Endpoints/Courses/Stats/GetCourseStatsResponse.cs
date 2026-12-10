@@ -21,5 +21,7 @@ public record GetCourseStatsResponse
         public required int RecordsCount { get; init; }
 
         public required decimal TotalDuration { get; init; }
+
+        public required List<CourseResponse> Courses { get; init; }
     }
 }

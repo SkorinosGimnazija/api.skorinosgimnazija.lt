@@ -1,7 +1,7 @@
 ﻿namespace API.Endpoints.Courses.Stats;
 
 public sealed class GetCourseStatsEndpoint(AppDbContext dbContext)
-    : Endpoint<GetCourseStatsRequest, GetCourseStatsResponse>
+    : Endpoint<GetCourseStatsRequest, GetCourseStatsResponse, CourseMapper>
 {
     public override void Configure()
     {
@@ -11,33 +11,31 @@ public sealed class GetCourseStatsEndpoint(AppDbContext dbContext)
 
     public override async Task HandleAsync(GetCourseStatsRequest req, CancellationToken ct)
     {
-        var query = dbContext.Courses.AsNoTracking()
+        var courses = await dbContext.Courses.AsNoTracking()
             .Include(x => x.Creator)
-            .Where(x => x.EndDate >= req.StartDate && x.EndDate <= req.EndDate);
+            .Where(x => x.EndDate >= req.StartDate && x.EndDate <= req.EndDate)
+            .OrderBy(x => x.Creator.Name)
+            .ThenByDescending(x => x.StartDate)
+            .ThenByDescending(x => x.Id)
+            .Select(x => Map.FromEntity(x))
+            .ToListAsync(ct);
 
-        var recordsCount = await query.CountAsync(ct);
-
-        var totalDuration = await query
-                                .Select(x => x.DurationInHours)
-                                .SumAsync(ct);
-
-        var byCreator = await query
-                            .GroupBy(x => new { x.CreatorId, x.Creator.Name })
-                            .Select(g => new GetCourseStatsResponse.TeacherStatsResponse
-                            {
-                                Id = g.Key.CreatorId,
-                                Name = g.Key.Name,
-                                RecordsCount = g.Count(),
-                                TotalDuration = g.Select(x => x.DurationInHours).Sum()
-                            })
-                            .OrderBy(x => x.Name)
-                            .ThenBy(x => x.Id)
-                            .ToListAsync(ct);
+        var byCreator = courses
+            .GroupBy(x => new { x.CreatorId, x.CreatorName })
+            .Select(g => new GetCourseStatsResponse.TeacherStatsResponse
+            {
+                Id = g.Key.CreatorId,
+                Name = g.Key.CreatorName,
+                RecordsCount = g.Count(),
+                TotalDuration = g.Sum(x => x.DurationInHours),
+                Courses = g.ToList()
+            })
+            .ToList();
 
         await Send.OkAsync(new()
         {
-            RecordsCount = recordsCount,
-            TotalDuration = totalDuration,
+            RecordsCount = courses.Count,
+            TotalDuration = courses.Sum(x => x.DurationInHours),
             Teachers = byCreator
         }, ct);
     }
