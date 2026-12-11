@@ -18,7 +18,7 @@ public record CreateCourseRequest
 
     public required DateOnly EndDate { get; init; }
 
-    public required decimal DurationInHours { get; init; }
+    public required int DurationInMinutes { get; init; }
 
     [StringLength(CourseConfiguration.CertificateLength)]
     public string? Certificate { get; init; }

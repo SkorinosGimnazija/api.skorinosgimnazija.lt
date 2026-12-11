@@ -26,8 +26,7 @@ public sealed class GetCourseStatsEndpoint(AppDbContext dbContext)
             {
                 Id = g.Key.CreatorId,
                 Name = g.Key.CreatorName,
-                RecordsCount = g.Count(),
-                TotalDuration = g.Sum(x => x.DurationInHours),
+                TotalDuration = g.Sum(x => x.DurationInMinutes),
                 Courses = g.ToList()
             })
             .ToList();
@@ -35,7 +34,7 @@ public sealed class GetCourseStatsEndpoint(AppDbContext dbContext)
         await Send.OkAsync(new()
         {
             RecordsCount = courses.Count,
-            TotalDuration = courses.Sum(x => x.DurationInHours),
+            TotalDuration = courses.Sum(x => x.DurationInMinutes),
             Teachers = byCreator
         }, ct);
     }

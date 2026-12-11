@@ -14,7 +14,7 @@ public sealed class CourseMapper
             Organizer = r.Organizer.Trim(),
             StartDate = r.StartDate,
             EndDate = r.EndDate,
-            DurationInHours = r.DurationInHours,
+            DurationInMinutes = r.DurationInMinutes,
             Certificate = r.Certificate?.Trim(),
             IsUseful = r.IsUseful,
             CreatorId = r.CreatorId
@@ -30,7 +30,7 @@ public sealed class CourseMapper
             Organizer = e.Organizer,
             StartDate = e.StartDate,
             EndDate = e.EndDate,
-            DurationInHours = e.DurationInHours,
+            DurationInMinutes = e.DurationInMinutes,
             Certificate = e.Certificate,
             IsUseful = e.IsUseful,
             CreatorId = e.Creator.Id,
@@ -44,7 +44,7 @@ public sealed class CourseMapper
         e.Organizer = r.Organizer.Trim();
         e.StartDate = r.StartDate;
         e.EndDate = r.EndDate;
-        e.DurationInHours = r.DurationInHours;
+        e.DurationInMinutes = r.DurationInMinutes;
         e.Certificate = r.Certificate?.Trim();
         e.IsUseful = r.IsUseful;
 
