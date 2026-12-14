@@ -31,8 +31,9 @@ public sealed class ListCoursesEndpoint(AppDbContext dbContext)
         else
         {
             query = query
-                .OrderByDescending(x => x.StartDate)
-                .ThenByDescending(x => x.Id);
+                // .OrderByDescending(x => x.StartDate)
+                // .ThenByDescending(x => x.Id);
+                .OrderByDescending(x => x.Id);
         }
 
         var entities = await query

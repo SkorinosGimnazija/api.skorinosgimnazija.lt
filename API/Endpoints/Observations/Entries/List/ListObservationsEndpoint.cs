@@ -37,8 +37,9 @@ public sealed class ListObservationsEndpoint(AppDbContext dbContext)
         else
         {
             query = query
-                .OrderByDescending(x => x.Date)
-                .ThenByDescending(x => x.Id);
+                // .OrderByDescending(x => x.Date)
+                // .ThenByDescending(x => x.Id);
+                .OrderByDescending(x => x.Id);
         }
 
         var entities = await query

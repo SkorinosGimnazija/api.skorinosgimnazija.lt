@@ -40,8 +40,9 @@ public sealed class ListAchievementsEndpoint(AppDbContext dbContext)
         else
         {
             query = query
-                .OrderByDescending(x => x.Date)
-                .ThenByDescending(x => x.Id);
+                // .OrderByDescending(x => x.Date)
+                // .ThenByDescending(x => x.Id);
+                .OrderByDescending(x => x.Id);
         }
 
         var entities = await query
